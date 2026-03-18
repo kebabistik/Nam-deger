@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Ayı Avı</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true">
+      <div class="stars" id="stars"></div>
+    </div>
+
+    <main class="app">
+      <header class="brand" aria-label="Ayı Avı">
+        <div class="brand__logo" aria-hidden="true">🧸</div>
+        <div class="brand__text">
+          <div class="brand__title">Ayı Avı</div>
+          <div class="brand__subtitle">Yatay mini refleks oyunu</div>
+        </div>
+      </header>
+
+      <div id="portraitBlock" class="portraitBlock" role="alert" aria-live="polite">
+        <div class="portraitBlock__card">
+          <div class="portraitBlock__title">Lütfen telefonu yatay çevir.</div>
+          <div class="portraitBlock__sub">Oyun yatay ekrana göre tasarlandı.</div>
+        </div>
+      </div>
+
+      <section id="startScreen" class="screen active">
+        <div class="card">
+          <h1 class="card__title">Ayı Avı</h1>
+          <p id="introText" class="card__lead">
+            30 saniyede mümkün olduğunca çok ayıcık yakala!
+          </p>
+          <label class="fieldLabel" for="playerName">Adın (skorlar cihazında saklanır)</label>
+          <input
+            id="playerName"
+            class="input"
+            type="text"
+            inputmode="text"
+            maxlength="16"
+            placeholder="Oyuncu"
+            autocomplete="nickname"
+          />
+          <button id="startBtn" class="btn btn--primary" type="button">Başla</button>
+          <p class="card__hint">İpucu: Ayıcık çıkınca hemen dokun.</p>
+        </div>
+      </section>
+
+      <section id="gameScreen" class="screen">
+        <div class="hud">
+          <div class="hud__pill">
+            <span class="hud__label">Puan</span>
+            <span class="hud__value" id="score">0</span>
+          </div>
+          <div class="hud__pill">
+            <span class="hud__label">Süre</span>
+            <span class="hud__value" id="time">30</span>
+            <span class="hud__label hud__label--suffix">s</span>
+          </div>
+        </div>
+
+        <div class="boardWrap">
+          <div class="board" id="board" aria-label="Delikler">
+            <div class="hole" data-hole="0" aria-hidden="true"></div>
+            <div class="hole" data-hole="1" aria-hidden="true"></div>
+            <div class="hole" data-hole="2" aria-hidden="true"></div>
+            <div class="hole" data-hole="3" aria-hidden="true"></div>
+            <div class="hole" data-hole="4" aria-hidden="true"></div>
+            <div class="hole" data-hole="5" aria-hidden="true"></div>
+          </div>
+          <div id="motivation" class="motivation" aria-live="polite"></div>
+        </div>
+
+        <div class="footerSwap" id="footerSwap" aria-hidden="true">
+          <span class="footerSwap__normal">Bazen küçük oyunlar en eğlencelisi olur.</span>
+          <span class="footerSwap__hover">Özellikle merak eden biri oynuyorsa.</span>
+        </div>
+      </section>
+
+      <section id="endScreen" class="screen">
+        <div class="card card--end">
+          <h2 class="card__title" id="endTitle">Pek tatlı!</h2>
+
+          <div class="scoreGrid" aria-label="Skor bilgisi">
+            <div class="scoreGrid__row">
+              <span class="scoreGrid__label">Skor:</span>
+              <span class="scoreGrid__value" id="finalScore">0</span>
+            </div>
+            <div class="scoreGrid__row">
+              <span class="scoreGrid__label">Süre:</span>
+              <span class="scoreGrid__value" id="finalTime">30 sn</span>
+            </div>
+          </div>
+
+          <div id="bigCongrats" class="bigCongrats" aria-live="polite" hidden>
+            <div class="bigCongrats__title">Vay canına, etkileyiciydi.</div>
+            <div class="bigCongrats__sub">Bazı insanlar doğuştan hızlıdır.</div>
+          </div>
+
+          <div class="leaderboard" aria-label="Puan tablosu">
+            <div class="leaderboard__title">Puan Tablosu</div>
+            <ol id="leaderboardList" class="leaderboard__list">
+              <li class="leaderboard__item">1. Oyuncu – 0</li>
+              <li class="leaderboard__item">2. Oyuncu – 0</li>
+              <li class="leaderboard__item">3. Oyuncu – 0</li>
+            </ol>
+          </div>
+
+          <button id="restartBtn" class="btn btn--primary" type="button">Tekrar Oyna</button>
+        </div>
+
+        <div class="footerSwap" aria-hidden="true">
+          <span class="footerSwap__normal">Bazen küçük oyunlar en eğlencelisi olur.</span>
+          <span class="footerSwap__hover">Özellikle merak eden biri oynuyorsa.</span>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
+
